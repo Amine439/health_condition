@@ -8,6 +8,9 @@ import csv
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import balanced_accuracy_score
 
+# every trained model is logged here (tracked in git, so it lives outside data/)
+RUNS_CSV = 'runs.csv'
+
 
 def load_splits(data_dir):
     splits = {}
@@ -44,19 +47,19 @@ class Training():
             results[f'{name}_loss'] = loss.item()
             results[f'{name}_bal_accuracy'] = bal_acc
 
-        with open('data/runs.csv', 'r') as f:
+        with open(RUNS_CSV, 'r') as f:
             next_id = sum(1 for _ in f) - 1  # minus 1 for header row
 
         results = {'id': next_id, **results}
 
         # print(list(results.keys()))   
 
-        with open('data/runs.csv', 'a') as f:
+        with open(RUNS_CSV, 'a') as f:
             writer = csv.DictWriter(f, fieldnames=results.keys())
             writer.writerow(results)
 
         # verify the row actually landed
-        with open('data/runs.csv', 'r') as f:
+        with open(RUNS_CSV, 'r') as f:
             last_line = f.readlines()[-1]
         if str(next_id) == last_line.split(',')[0]:
             print(f"id {next_id} confirmed written")
