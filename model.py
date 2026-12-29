@@ -1,11 +1,8 @@
 import torch
 import torch.nn.functional as F
-import matplotlib.pyplot as plt
 import pandas as pd
-import numpy as np
 import csv
 
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import balanced_accuracy_score
 
 # every trained model is logged here (tracked in git, so it lives outside data/)
@@ -51,8 +48,6 @@ class Training():
             next_id = sum(1 for _ in f) - 1  # minus 1 for header row
 
         results = {'id': next_id, **results}
-
-        # print(list(results.keys()))   
 
         with open(RUNS_CSV, 'a') as f:
             writer = csv.DictWriter(f, fieldnames=results.keys())
@@ -125,23 +120,3 @@ class MLP(torch.nn.Module):
 
     def forward(self, x):
         return self.net(x)
-    
-
-
-
-# diagnosing
-# ud_history = []  # <-- ADDED: one entry per step
-# if epoch == 2:  # <-- ADDED: epoch index 2 = the 3rd epoch (0-indexed)
-#     optimizer.param_groups[0]['lr'] = 0.001
-                # lr = optimizer.param_groups[0]['lr']  # <-- ADD THIS: read live lr each step
-                    # ADDED: capture update:data ratio before weights change
-                    # ud = []
-                    # with torch.no_grad():
-                    #     for name, p in model.named_parameters():
-                    #         if p.grad is None or 'weight' not in name or 'net.' not in name:
-                    #             continue
-                    #         if isinstance(dict(model.named_modules())[name.rsplit('.', 1)[0]], torch.nn.Linear):
-                    #             update = lr * p.grad
-                    #             ratio = (update.std() / p.data.std()).log10().item()
-                    #             ud.append((name, ratio))
-                    # ud_history.append(ud)

@@ -31,7 +31,7 @@ Tested with Python 3.9. Run everything from the repo root.
 | `train_best_mlp.py` | Trains one MLP with the best dev settings in `runs.csv` |
 | `tree_model.py` | Tunes and scores a tree model on the same splits |
 | `hpo.py` | The full Optuna search (100 models, slow). Adds a row to `runs.csv` per model |
-| `final.ipynb` | Trains the submitted model and writes the Kaggle submission |
+| `final.ipynb` | Trains the final model and writes the Kaggle submission |
 
 ## What I Learned
 
