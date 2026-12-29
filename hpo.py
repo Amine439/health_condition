@@ -1,7 +1,7 @@
 # Goal of this scratch is to apply a toy example of a yet-to-be-nammed mental model of optimizer algorithm
 import torch
 import pandas as pd
-from health_condition.model import Training, load_splits
+from model import Training, load_splits
 import random
 from concurrent.futures import ProcessPoolExecutor
 import matplotlib.pyplot as plt
