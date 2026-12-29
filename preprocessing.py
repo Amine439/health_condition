@@ -4,7 +4,8 @@ from sklearn.model_selection import train_test_split
 import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-path = os.path.join(BASE, "data/raw/train.csv")
+RAW_DIR = os.path.join(BASE, "data/raw")
+CLEAN_DIR = os.path.join(BASE, "data/clean")
 
 
 class Preprocessing:
@@ -111,3 +112,28 @@ def save_csv(df, path, label):
         print(f"Upload failed ({label}): {e}")
     else:
         print(f"{label} has been cleaned and uploaded")
+
+
+def main():
+    """Read data/raw, split and clean it, and write the results to data/clean."""
+    os.makedirs(CLEAN_DIR, exist_ok=True)
+
+    p = Preprocessing()
+    p.stratify(pd.read_csv(os.path.join(RAW_DIR, "train.csv")))
+
+    # train must be cleaned first: dev, test and Kaggle data reuse its median, mean and std
+    save_csv(p.clean(p.df_train, train=True), os.path.join(CLEAN_DIR, "clean_train.csv"), "Train data")
+    save_csv(p.clean(p.df_dev), os.path.join(CLEAN_DIR, "clean_dev.csv"), "Dev data")
+    save_csv(p.clean(p.df_test), os.path.join(CLEAN_DIR, "clean_test.csv"), "Test data")
+
+    # Kaggle's unlabelled test set is only needed for a submission (final.ipynb)
+    kaggle_path = os.path.join(RAW_DIR, "test.csv")
+    if os.path.exists(kaggle_path):
+        save_csv(p.clean(pd.read_csv(kaggle_path), real=True),
+                 os.path.join(CLEAN_DIR, "clean_kaggle_test.csv"), "Kaggle data")
+    else:
+        print("data/raw/test.csv not found, skipping Kaggle data")
+
+
+if __name__ == "__main__":
+    main()

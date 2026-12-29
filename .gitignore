@@ -7,3 +7,6 @@ venv/
 env/
 .DS_Store
 .vscode/
+
+# Raw and cleaned data (runs.csv in the root stays tracked)
+data/
