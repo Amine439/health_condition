@@ -41,6 +41,26 @@ A couple things I learned along the way: what `bal_accuracy_score` actually meas
 
 I achieved a `bal_accuracy_score` of 0.9468, with an honest ceiling around 0.9509. My leaderboard position and these scores will update once the competition closes and the larger dataset is reintroduced.
 
+Balanced accuracy on my own splits (90% train, 5% dev, 5% test):
+
+| Model | Train | Dev | Test |
+|---|---|---|---|
+| MLP, best dev run (`runs.csv` id 223: 16 layers, 32 wide, batch 512, 19 epochs) | 0.9476 | 0.9507 | 0.9493 |
+| MLP in `final.ipynb` (`runs.csv` id 251: 20 layers, 36 wide, batch 256, 17 epochs) | 0.9473 | 0.9502 | 0.9503 |
+| Gradient-boosted trees (`tree_model.py`) | 0.9497 | 0.9522 | 0.9535 |
+
+The tree model scored higher than both MLPs. It was tuned over 12 settings on dev, and only the chosen one was scored on test. Each row is a single trained model on a single split.
+
+`runs.csv` holds 282 logged MLP runs. Two of them (ids 279 and 281) are exact repeats of id 251. Every logged run was scored on test as well as dev, so for the MLPs the test split was not kept fully unseen.
+
+The two scores above cannot be traced to one run. Rounded to four decimals, 0.9468 appears as a train, dev or test score in seven different runs, and 0.9509 appears as the test score of ids 144 and 225. None of these are the model in `final.ipynb`.
+
+**Final Kaggle score:** _TODO (Amine): add public and private score_
+
+## My MLP as a function
+
+_TODO (Amine): write the MLP as a function here_
+
 ## Next Steps
 
 For future models, I'd like to deepen my understanding of Bayesian optimization, ideally by working through it manually or at least breaking apart its core components. That should let me approach it with a better sense of its strengths and weaknesses. Having real depth in my other steps, especially building and diagnosing the model itself (manual backprop, broadcasting), made those parts noticeably easier, and I want that same depth here too.
