@@ -5,7 +5,6 @@ from health_condition.model import Training, load_splits
 import random
 from concurrent.futures import ProcessPoolExecutor
 import matplotlib.pyplot as plt
-from health_condition.preprocessing import HeatmapTracker
 import csv
 import optuna
 import optuna.visualization as vis
