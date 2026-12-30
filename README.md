@@ -4,13 +4,13 @@ This project is my first attempt at tackling a Kaggle competition, specifically 
 
 ## Overview
 
-The competition was a classification challenge, using 15 numerical and categorical features to classify students as "at-risk," "unhealthy," or "fit."
+The competition was a classification challenge, using 13 numerical and categorical features to classify students as "at-risk," "unhealthy," or "fit."
 
 The typical architecture of choice for tabular data like this is random forests and similar tree-based models. Since I had just learned how to implement an MLP, though, I decided to try that instead. It was a good chance to expand my capabilities across a larger segment of the ML pipeline: I preprocessed the data using pandas, built the model (Linear, BatchNorm, Tanh), and fine-tuned it using Optuna TPE.
 
 ## Setup
 
-Tested with Python 3.9. Run everything from the repo root.
+`preprocessing.py`, `train_best_mlp.py` and `tree_model.py` were tested with Python 3.9. Run everything from the repo root.
 
 1. Install the packages:
 
@@ -39,7 +39,7 @@ A couple things I learned along the way: what `bal_accuracy_score` actually meas
 
 ## Results
 
-I achieved a `bal_accuracy_score` of 0.9468, with an honest ceiling around 0.9509. My leaderboard position and these scores will update once the competition closes and the larger dataset is reintroduced.
+My MLP with the best dev score reached a `bal_accuracy_score` of 0.9493 on my test split. The tree model I trained for comparison scored 0.9535. My leaderboard position and these scores will update once the competition closes and the larger dataset is reintroduced.
 
 Balanced accuracy on my own splits (90% train, 5% dev, 5% test):
 
@@ -52,14 +52,6 @@ Balanced accuracy on my own splits (90% train, 5% dev, 5% test):
 The tree model scored higher than both MLPs. It was tuned over 12 settings on dev, and only the chosen one was scored on test. Each row is a single trained model on a single split.
 
 `runs.csv` holds 282 logged MLP runs. Two of them (ids 279 and 281) are exact repeats of id 251. Every logged run was scored on test as well as dev, so for the MLPs the test split was not kept fully unseen.
-
-The two scores above cannot be traced to one run. Rounded to four decimals, 0.9468 appears as a train, dev or test score in seven different runs, and 0.9509 appears as the test score of ids 144 and 225. None of these are the model in `final.ipynb`.
-
-**Final Kaggle score:** _TODO (Amine): add public and private score_
-
-## My MLP as a function
-
-_TODO (Amine): write the MLP as a function here_
 
 ## Next Steps
 
